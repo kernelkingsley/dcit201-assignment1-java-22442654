@@ -35,7 +35,5 @@ Kofi Boateng (055****543): GHS 300.00
 Ama's transactions: 3
 Kofi's transactions: 1
 ```
- 
-### In your README
- 
+  
 There is no setBalance() because the balance should only change through deposit, withdraw and transfer, which check the rules first. There is no getPin() because other code never needs to read the PIN. It only passes one in to be checked. If balance were public, any code could set it to any value, even a negative one, and skip the PIN check, the daily limit and the transaction count.
