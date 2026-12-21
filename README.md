@@ -86,3 +86,37 @@ Taxi.java:28: error: getRegistrationNumber() in Taxi cannot override getRegistra
 ```
 
 getRegistrationNumber() is declared final in Vehicle, so no subclass is allowed to replace it. The compiler rejects the attempt, which means every vehicle returns its registration number the same way.
+
+## Question 3: Polymorphism (Staff Payroll)
+
+### How to run
+
+```
+cd q3-polymorphism
+javac *.java
+java PayrollTest
+```
+
+### Output
+
+```
+E001 | Akosua Frimpong | Salaried | GHS 4000.00
+E002 | Kwame Asante | Hourly | GHS 3500.00
+E003 | Efua Quaye | Commission | GHS 2750.00
+E004 | Yaw Darko | Intern | GHS 1200.00
+Total payroll: GHS 11450.00
+Default bonus for Akosua Frimpong: GHS 400.00
+15% bonus for Akosua Frimpong: GHS 600.00
+Akosua Frimpong is on a fixed amount
+Kwame Asante worked 170.0 hours
+Efua Quaye sold GHS 15000.00
+Yaw Darko is on a fixed amount
+```
+
+### In your README
+
+Compile-time polymorphism is in the two calculateBonus methods in Payroll. They share a name but take different parameters, and the compiler picks one from the arguments in the call.
+
+Run-time polymorphism is in calculatePay() and getRole(), which the subclasses override. Java picks the version while the program is running, based on the actual object.
+
+Each employee prints the correct role even in an Employee[] array because the array type only says what can be stored and which methods can be called. Each element is still an HourlyEmployee, CommissionEmployee, Intern or Employee, so toString() calls that object's own getRole() and calculatePay().
