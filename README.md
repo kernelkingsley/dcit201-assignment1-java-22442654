@@ -113,10 +113,46 @@ Efua Quaye sold GHS 15000.00
 Yaw Darko is on a fixed amount
 ```
 
-### In your README
-
 Compile-time polymorphism is in the two calculateBonus methods in Payroll. They share a name but take different parameters, and the compiler picks one from the arguments in the call.
 
 Run-time polymorphism is in calculatePay() and getRole(), which the subclasses override. Java picks the version while the program is running, based on the actual object.
 
 Each employee prints the correct role even in an Employee[] array because the array type only says what can be stored and which methods can be called. Each element is still an HourlyEmployee, CommissionEmployee, Intern or Employee, so toString() calls that object's own getRole() and calculatePay().
+
+## Question 4: Abstraction (Student Notification Service)
+
+### How to run
+
+```
+cd q4-abstraction
+javac *.java
+java NotificationTest
+```
+
+### Output
+
+```
+SMS to 0241234567: Your lab is at 2pm today. (cost GHS 0.05)
+SMS to 0559876543: Lectures move to the new block... (cost GHS 0.10)
+Email to student@st.ug.edu.gh: Assignment 1 is now on Sakai. ... (cost GHS 0.00)
+Push to tok_abc123xyz: New grade posted. (cost GHS 0.00)
+FAILED: invalid SMS recipient 12345
+Total cost: GHS 0.15
+
+SMS to 0241234567 scheduled for 2027-01-15 09:00
+SMS to 0559876543 scheduled for 2027-01-15 09:00
+Email to student@st.ug.edu.gh scheduled for 2027-01-15 09:00
+```
+
+Compiler error after trying new Notification(...) in main:
+
+```
+NotificationTest.java:8: error: Notification is abstract; cannot be instantiated
+        Notification n = new Notification("0241234567", "Hi");
+                         ^
+1 error
+```
+
+Notification is abstract, so it cannot be created directly. It does not say how to get the channel, check the recipient or work out the cost, so a plain Notification object would be incomplete.
+
+Notification is an abstract class because every channel shares fields, a constructor, getters and the send() method. Schedulable is an interface because it only describes something a class can do. SMS and email can be scheduled but push cannot, so it does not belong in Notification.
